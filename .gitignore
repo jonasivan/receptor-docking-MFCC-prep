@@ -1,16 +1,51 @@
+# Configuração local
+config.local.json
+
+# Python
 .venv/
+venv/
 __pycache__/
 *.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# Credenciais
 .env*
+*.key
+*.pem
+secrets/
+
+# Pacotes e dependências
 *.zip
+*.7z
+*.rar
 *.whl
+wheels/
+
+# Estruturas e saídas de casos (dados de usuário)
 *.pdb
 *.cif
 *.mmcif
 *.prep.json
-*.log
-wheels/
 caso/
 casos/
 results/
+demandas/
+backups/
+scratchpad/
+01-entrada/
+02-processamento/
+03-resultados/
+04-relatorios/
+05-validacao/
+
+# Ferramentas locais
 .claude/
+.upo/
+
+# Temporários
+*.tmp
+*.log
+~$*
+.DS_Store
+Thumbs.db

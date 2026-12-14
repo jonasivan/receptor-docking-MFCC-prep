@@ -15,7 +15,8 @@ def main():
     parser.add_argument('--wheels',type=Path,help="Pasta de wheels Win64 CPython 3.11 para a edição offline")
     args=parser.parse_args()
     root=Path(__file__).resolve().parents[1]
-    files=[root/name for name in ('SKILL.md','README.md','AUDIT_CHECKLIST.md','VALIDATION.md','requirements.txt')]
+    files=[root/name for name in ('SKILL.md','README.md','AUDIT_CHECKLIST.md','VALIDATION.md','requirements.txt',
+                                  'VERSION','CHANGELOG.md','config.example.json')]
     if args.wheels:
         files.extend([root/'INSTALAR.cmd',root/'instalar_offline.py'])
     for folder in ('scripts','tests','references','validation'):

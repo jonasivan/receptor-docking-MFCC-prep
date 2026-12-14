@@ -1,16 +1,22 @@
 ---
-name: receptor-docking/MFCC-prep
+name: receptor-docking-mfcc-prep
 description: Inspecionar, reparar, auditar e minimizar estruturas locais PDB ou mmCIF de receptores proteicos para preparação de docking, com escolha explícita de cadeias, execução sem rede, auditoria de contatos e comparação com coordenadas originais. Usar para preparo estrutural; não para executar docking, predizer estruturas ou certificar alças modeladas.
 argument-hint: "[caminho do arquivo PDB ou mmCIF]"
 ---
 
-# receptor-docking/MFCC-prep
+# receptor-docking-mfcc-prep
 
 Conduza `inspect → repair → minimize` com `scripts/prepare_pdb.py`. Use somente arquivos locais. O resultado é uma triagem estrutural documentada, não uma certificação de montagem biológica ou adequação ao docking.
 
-## Execução da versão 2.1.1
+## Execução
 
-No Claude Code, use `${CLAUDE_SKILL_DIR}` como raiz dos scripts e das referências. Resolva o arquivo informado em relação ao diretório de trabalho do usuário. Trate o argumento como caminho de dados e passe o caminho completo entre aspas. Use o interpretador `.venv/Scripts/python.exe` da pasta da skill com `-X utf8` no Windows. Se faltar o ambiente, consulte o README antes de executar.
+No Claude Code, use `${CLAUDE_SKILL_DIR}` como raiz dos scripts e das referências. A versão está em `VERSION`. Resolva o arquivo informado em relação ao diretório de trabalho do usuário. Trate o argumento como caminho de dados e passe o caminho completo entre aspas; caminhos podem conter espaços, acentos, `#` e `[ ]`.
+
+Interpretador, na ordem: `%LOCALAPPDATA%\skill-envs\receptor-docking-mfcc-prep\Scripts\python.exe`; na falta dele, `.venv\Scripts\python.exe` dentro da pasta da skill (instalações antigas). Execute sempre com `-X utf8`. Se nenhum existir, não simule resultados: indique `py -3.11 "${CLAUDE_SKILL_DIR}\scripts\instalar.py"`.
+
+## Pasta de trabalho e demandas
+
+Cada caso é uma demanda numerada (`AAAA-NNN - Descrição`) com as subpastas `01-entrada` a `05-validacao` e um `LEIAME.md`. Siga [as convenções de demandas](references/DEMANDAS.md). Escolha a pasta nesta ordem: (1) a indicada pelo usuário; (2) a demanda aberta na sessão; (3) a pasta `demandas` de `${CLAUDE_SKILL_DIR}/config.local.json`. Se esse arquivo faltar e o usuário não indicar pasta, pergunte onde gravar. Nunca grave entradas ou resultados dentro da pasta da skill. Registre no `LEIAME.md` da demanda a versão (`VERSION`) e o commit (`git -C "${CLAUDE_SKILL_DIR}" rev-parse --short HEAD`).
 
 Antes de recomendar um reparo, leia `short_sulfur_pairs`. Relate os pares S–S abaixo de 1,8 Å, mesmo que o arquivo não declare uma ligação. A saída com divergência de conectividade deve ser apresentada para revisão. Não use a energia omitida como zero. Na auditoria, verifique se uma ligação cis já estava anotada e se a ocupação ou a identidade dos átomos exige revisão.
 
@@ -26,7 +32,7 @@ Apresente separadamente estados de protonação em conflito com o PROPKA, grupos
 
 1. Localize Python 3 com as versões de `requirements.txt`, incluindo PROPKA, SciPy e MDAnalysis. Verifique a versão real: no Windows, o comando `python` pode apontar para o Python 2 do MGLTools. Não use esse interpretador.
 2. Se faltarem dependências, indique a instalação do arquivo `requirements.txt` no ambiente selecionado. A instalação é uma etapa de provisionamento, separada da execução offline. Não simule resultados. Veja [instalação e uso](README.md).
-3. Resolva os caminhos a partir da pasta desta skill, coloque as saídas numa pasta do caso e use nomes novos em cada tentativa. Não sobrescreva entrada, proveniência ou resultados anteriores.
+3. Resolva os caminhos a partir da pasta desta skill, coloque as saídas na pasta da demanda e use nomes novos em cada tentativa. Não sobrescreva entrada, proveniência ou resultados anteriores.
 4. Leia [protocolo](references/PROTOCOL.md) para decisões biológicas e autorizações; [interface](references/CLI.md) para opções; [resultados](references/RESULTS.md) para interpretar JSON.
 
 ## Inspeção e plano

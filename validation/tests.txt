@@ -1,3 +1,13 @@
+test_anos_independentes (test_demanda.Demandas.test_anos_independentes) ... ok
+test_config_local (test_demanda.Demandas.test_config_local) ... ok
+test_estrutura_criada (test_demanda.Demandas.test_estrutura_criada) ... ok
+test_ignora_pastas_fora_do_padrao (test_demanda.Demandas.test_ignora_pastas_fora_do_padrao) ... ok
+test_listar (test_demanda.Demandas.test_listar) ... ok
+test_numeracao_sequencial (test_demanda.Demandas.test_numeracao_sequencial) ... ok
+test_pastas_independentes (test_demanda.Demandas.test_pastas_independentes) ... ok
+test_recusa_pasta_dentro_da_skill (test_demanda.Demandas.test_recusa_pasta_dentro_da_skill) ... ok
+test_saneamento (test_demanda.Demandas.test_saneamento) ... ok
+test_sem_config (test_demanda.Demandas.test_sem_config) ... ok
 test_01_repair_real_protein (test_prepare_pdb.IntegrationTests.test_01_repair_real_protein) ... ok
 test_02_inspect (test_prepare_pdb.IntegrationTests.test_02_inspect) ... ok
 test_03_minimize_restrained (test_prepare_pdb.IntegrationTests.test_03_minimize_restrained) ... ok
@@ -40,8 +50,12 @@ test_read_only_audit_real_protein (test_quality.StructureChecks.test_read_only_a
 test_reference_lost_atom (test_quality.StructureChecks.test_reference_lost_atom) ... ok
 test_torsion_sign (test_quality.StructureChecks.test_torsion_sign) ... ok
 test_unavailable_is_not_approved (test_quality.StructureChecks.test_unavailable_is_not_approved) ... ok
+test_changelog_has_version (test_release_metadata.ReleaseMetadata.test_changelog_has_version) ... ok
+test_program_matches_version (test_release_metadata.ReleaseMetadata.test_program_matches_version) ... ok
+test_skill_name_is_valid (test_release_metadata.ReleaseMetadata.test_skill_name_is_valid) ... ok
+test_version_format (test_release_metadata.ReleaseMetadata.test_version_format) ... ok
 
 ----------------------------------------------------------------------
-Ran 42 tests in 28.653s
+Ran 56 tests in 32.940s
 
 OK

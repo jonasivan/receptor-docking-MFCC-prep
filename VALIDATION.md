@@ -1,10 +1,10 @@
-# Verificação da versão 2.1.1
+# Verificação da versão 2.2.0
 
-A execução local de 14 de dezembro de 2026 completou 42 testes, sem falhas, erros ou casos ignorados. Consulte o [registro de execução](validation/tests.txt) e os [resultados com versões e hashes](validation/results.json).
+A execução local de 14 de dezembro de 2026 completou 56 testes, sem falhas, erros ou casos ignorados, em Python 3.11.3 no Windows x64. Consulte o [registro de execução](validation/tests.txt) e os [resultados com versões e hashes](validation/results.json).
 
-Os 28 testes preexistentes cobrem os comandos de preparação, leitura de PDB/mmCIF, contatos, RMSD e sistemas de teste com OpenMM e PDBFixer. Os 14 novos testes cobrem mudanças de dissulfetos e bloqueio antes da simulação, raios atômicos e exclusões covalentes, perda de átomos de referência, deslocamento relativo de cadeias, sinal dos diedros, inversão do Cα, métodos indisponíveis e auditoria sem alteração de uma proteína de exemplo com PROPKA.
+Os 42 testes da versão 2.1.1 continuam cobrindo os comandos de preparação, leitura de PDB/mmCIF, contatos, RMSD, dissulfetos, estereoquímica e PROPKA; os algoritmos não mudaram. Os 14 testes novos cobrem a criação e a listagem de demandas, inclusive caminhos com espaços, acentos, `#` e colchetes, e a coerência entre `VERSION`, `CHANGELOG.md`, o nome da skill e o programa.
 
-Execute `python tests/validate_release.py` no ambiente com as dependências de `requirements.txt` para atualizar as evidências. Para empacotar, execute `python scripts/build_package.py --output ../receptor-docking-mfcc-prep-2.1.1.zip` com um caminho novo. O pacote exclui o ambiente e os dados do caso particular.
+Execute `python tests/validate_release.py` no ambiente com as dependências de `requirements.txt` para atualizar as evidências. Para o ZIP de distribuição, use `git archive` sobre a tag da versão (ver [CHANGELOG.md](CHANGELOG.md)); `scripts/build_package.py --output <caminho novo>` gera a variante com `MANIFEST.json`. Os pacotes excluem o ambiente, a configuração local e os dados de casos.
 
 A bateria verifica o comportamento do programa. Não mede sensibilidade, especificidade, qualidade de poses ou acurácia dos estados de protonação em receptores diversos.
 

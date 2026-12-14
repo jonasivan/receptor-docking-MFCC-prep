@@ -1,6 +1,6 @@
-# receptor-docking/MFCC-prep
+# receptor-docking-mfcc-prep
 
-Skill pessoal para Claude Code no Windows x64. A versão 2.1.1 inspeciona e prepara receptores proteicos em PDB ou mmCIF. Gera relatórios locais de qualidade e sinaliza decisões que exigem revisão. O escopo termina antes do docking.
+Skill pessoal para Claude Code no Windows x64. A versão atual (arquivo [VERSION](VERSION); histórico em [CHANGELOG.md](CHANGELOG.md)) inspeciona e prepara receptores proteicos em PDB ou mmCIF. Gera relatórios locais de qualidade e sinaliza decisões que exigem revisão. O escopo termina antes do docking.
 
 ## Instalação pelo GitHub
 
@@ -17,17 +17,19 @@ if ($LASTEXITCODE -ne 0) { throw 'Falha ao clonar o repositorio.' }
 py -3.11 "$destino\scripts\instalar.py"
 ```
 
-A instalação baixa as dependências em um ambiente Python isolado. Os cálculos usam arquivos locais. O uso do próprio Claude Code segue as configurações de acesso e privacidade da conta.
+A instalação baixa as dependências em um ambiente Python isolado, fora da pasta da skill: `%LOCALAPPDATA%\skill-envs\receptor-docking-mfcc-prep`. Use `--venv <pasta>` para outro local e `--wheels <pasta>` para instalar sem rede. Os cálculos usam arquivos locais. O uso do próprio Claude Code segue as configurações de acesso e privacidade da conta.
+
+Para gravar as demandas numa pasta padrão, copie [config.example.json](config.example.json) para `config.local.json` na pasta da skill e ajuste os caminhos. Esse arquivo fica fora do Git.
 
 ## Uso
 
-Abra uma sessão do Claude Code na pasta de trabalho. Digite `/receptor-docking/MFCC-prep` e confira se o comando aparece. Para inspecionar um arquivo, por exemplo, digite
+Abra uma sessão do Claude Code em qualquer pasta. Digite `/receptor-docking-mfcc-prep` e confira se o comando aparece. Para inspecionar um arquivo, por exemplo, digite
 
 ```text
-/receptor-docking/MFCC-prep "meu receptor.cif"
+/receptor-docking-mfcc-prep "meu receptor.cif"
 ```
 
-O Claude Code também reconhece o atalho `/receptor-docking-mfcc-prep` pelo nome da pasta. A primeira etapa deve apresentar a inspeção e as escolhas pendentes. Guarde as estruturas e os relatórios na pasta do caso, fora deste repositório. Consulte [o protocolo de decisões](references/PROTOCOL.md).
+A primeira etapa deve apresentar a inspeção e as escolhas pendentes. Cada caso vira uma demanda numerada, fora deste repositório; veja [as convenções de demandas](references/DEMANDAS.md) e [o protocolo de decisões](references/PROTOCOL.md).
 
 ## Atualização pelo GitHub
 
@@ -41,7 +43,7 @@ if ($LASTEXITCODE -ne 0) { throw 'Atualizacao interrompida.' }
 py -3.11 "$destino\scripts\instalar.py"
 ```
 
-Reabra o Claude Code e verifique a versão exibida pelo instalador. A pasta `.venv` permanece local.
+Reabra o Claude Code e verifique a versão exibida pelo instalador. O ambiente Python e o `config.local.json` permanecem locais. Instalações anteriores à 2.2.0 tinham `.venv` dentro da pasta da skill; depois de instalar o novo ambiente, essa pasta pode ser removida.
 
 ## Instalação alternativa por ZIP
 
@@ -59,6 +61,10 @@ Use [os critérios da versão 2.1](references/QUALITY.md) para interpretar os re
 | --- | --- |
 | [SKILL.md](SKILL.md) | Instruções operacionais do agente |
 | [scripts/prepare_pdb.py](scripts/prepare_pdb.py) | Programa `inspect`, `repair`, `audit` e `minimize` |
+| [scripts/demanda.py](scripts/demanda.py) | Cria e lista demandas numeradas |
+| [scripts/instalar.py](scripts/instalar.py) | Cria o ambiente Python fora da pasta da skill |
+| [references/DEMANDAS.md](references/DEMANDAS.md) | Convenções de demandas e pastas de trabalho |
+| [VERSION](VERSION) e [CHANGELOG.md](CHANGELOG.md) | Versão vigente e histórico |
 | [references/PROTOCOL.md](references/PROTOCOL.md) | Seleção biológica, autorizações e decisões |
 | [references/CLI.md](references/CLI.md) | Comandos, parâmetros, saídas e erros |
 | [references/RESULTS.md](references/RESULTS.md) | Contrato JSON versão 2 e critérios de qualidade |
@@ -69,12 +75,14 @@ Use [os critérios da versão 2.1](references/QUALITY.md) para interpretar os re
 
 ## Executar um caso
 
-Para executar os comandos manualmente, abra o PowerShell na pasta do pacote. Substitua `caso/` pelos caminhos completos de uma pasta de trabalho externa. Selecione as cadeias de acordo com a inspeção. Os IDs `A` e `C` são ilustrativos.
+Para executar os comandos manualmente, abra o PowerShell na pasta do pacote. Substitua `caso/` pelos caminhos completos da pasta da demanda. Selecione as cadeias de acordo com a inspeção. Os IDs `A` e `C` são ilustrativos.
 
 ```powershell
-& .\.venv\Scripts\python.exe scripts/prepare_pdb.py inspect --input "caso/receptor.cif" --json-out "caso/01-inspect.json"
-& .\.venv\Scripts\python.exe scripts/prepare_pdb.py repair --input "caso/receptor.cif" --output "caso/02-repaired.cif" --chains "A,C" --ph 7.4 --json-out "caso/02-repair.json" --report "caso/02-repair.md"
-& .\.venv\Scripts\python.exe scripts/prepare_pdb.py minimize --input "caso/02-repaired.cif" --output "caso/03-minimized.cif" --restrain-backbone --restraint-k 1000 --max-steps 500 --json-out "caso/03-minimize.json" --report "caso/03-minimize.md"
+$py = Join-Path $env:LOCALAPPDATA 'skill-envs\receptor-docking-mfcc-prep\Scripts\python.exe'
+& $py -X utf8 scripts/demanda.py nova --descricao "Receptor exemplo"
+& $py -X utf8 scripts/prepare_pdb.py inspect --input "caso/receptor.cif" --json-out "caso/01-inspect.json"
+& $py -X utf8 scripts/prepare_pdb.py repair --input "caso/receptor.cif" --output "caso/02-repaired.cif" --chains "A,C" --ph 7.4 --json-out "caso/02-repair.json" --report "caso/02-repair.md"
+& $py -X utf8 scripts/prepare_pdb.py minimize --input "caso/02-repaired.cif" --output "caso/03-minimized.cif" --restrain-backbone --restraint-k 1000 --max-steps 500 --json-out "caso/03-minimize.json" --report "caso/03-minimize.md"
 ```
 
 Execute cada etapa depois de revisar a anterior. No uso por agente, o protocolo de autorização do [SKILL.md](SKILL.md) continua aplicável. A linha de comando não contém um mecanismo de autenticação ou aprovação humana.
@@ -94,8 +102,9 @@ O JSON é escrito no arquivo solicitado e em stdout. Falhas retornam código 1 e
 ## Reexecutar os testes
 
 ```powershell
-& .\.venv\Scripts\python.exe -m unittest discover -s tests -v
-& .\.venv\Scripts\python.exe -m py_compile scripts/prepare_pdb.py
+$py = Join-Path $env:LOCALAPPDATA 'skill-envs\receptor-docking-mfcc-prep\Scripts\python.exe'
+& $py -X utf8 -m unittest discover -s tests -v
+& $py -X utf8 tests/validate_release.py
 ```
 
 Os testes usam estruturas locais distribuídas com OpenMM/PDBFixer, além de casos sintéticos. Não baixam estruturas e não dependem de uma conta externa. Diretórios temporários são descartados ao fim. A fixture de proteína não é o receptor do usuário.
