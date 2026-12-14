@@ -1,0 +1,7 @@
+numpy==2.4.6
+openmm==8.6.0
+pdbfixer==1.12.0
+propka==3.5.1
+scipy==1.17.1
+MDAnalysis==2.10.0
+gemmi==0.7.5

@@ -1,0 +1,47 @@
+test_01_repair_real_protein (test_prepare_pdb.IntegrationTests.test_01_repair_real_protein) ... ok
+test_02_inspect (test_prepare_pdb.IntegrationTests.test_02_inspect) ... ok
+test_03_minimize_restrained (test_prepare_pdb.IntegrationTests.test_03_minimize_restrained) ... ok
+test_04_minimize_free (test_prepare_pdb.IntegrationTests.test_04_minimize_free) ... ok
+test_05_missing_residue_and_heavy_atom (test_prepare_pdb.IntegrationTests.test_05_missing_residue_and_heavy_atom) ... ok
+test_06_no_metadata_requires_explicit_option (test_prepare_pdb.IntegrationTests.test_06_no_metadata_requires_explicit_option) ... ok
+test_07_partial_invalid_chain_rejected (test_prepare_pdb.IntegrationTests.test_07_partial_invalid_chain_rejected) ... ok
+test_08_output_preservation (test_prepare_pdb.IntegrationTests.test_08_output_preservation) ... ok
+test_09_long_chain_mmcif_preserved (test_prepare_pdb.IntegrationTests.test_09_long_chain_mmcif_preserved) ... ok
+test_10_invalid_arguments (test_prepare_pdb.IntegrationTests.test_10_invalid_arguments) ... ok
+test_11_provenance_tampering (test_prepare_pdb.IntegrationTests.test_11_provenance_tampering) ... ok
+test_12_water_energy_rejected (test_prepare_pdb.IntegrationTests.test_12_water_energy_rejected) ... ok
+test_13_offline_unknown_template (test_prepare_pdb.IntegrationTests.test_13_offline_unknown_template) ... ok
+test_14_multiple_chains_and_identical_sequences (test_prepare_pdb.IntegrationTests.test_14_multiple_chains_and_identical_sequences) ... ok
+test_15_isolated_cystine_not_falsely_approved (test_prepare_pdb.IntegrationTests.test_15_isolated_cystine_not_falsely_approved) ... ok
+test_16_keep_water_separate_from_implicit_energy (test_prepare_pdb.IntegrationTests.test_16_keep_water_separate_from_implicit_energy) ... ok
+test_17_nonstandard_sequence_normalization (test_prepare_pdb.IntegrationTests.test_17_nonstandard_sequence_normalization) ... ok
+test_18_pure_energy_excludes_restraint (test_prepare_pdb.IntegrationTests.test_18_pure_energy_excludes_restraint) ... ok
+test_19_internal_disulfide_parameterization (test_prepare_pdb.IntegrationTests.test_19_internal_disulfide_parameterization) ... ok
+test_bonded_and_graph_exclusions (test_prepare_pdb.NumericTests.test_bonded_and_graph_exclusions) ... ok
+test_clashes_previously_ignored (test_prepare_pdb.NumericTests.test_clashes_previously_ignored) ... ok
+test_kabsch_invalid (test_prepare_pdb.NumericTests.test_kabsch_invalid) ... ok
+test_kabsch_reflection (test_prepare_pdb.NumericTests.test_kabsch_reflection) ... ok
+test_kabsch_rigid_transform (test_prepare_pdb.NumericTests.test_kabsch_rigid_transform) ... ok
+test_kabsch_small_and_empty (test_prepare_pdb.NumericTests.test_kabsch_small_and_empty) ... ok
+test_min_distance_without_clash (test_prepare_pdb.NumericTests.test_min_distance_without_clash) ... ok
+test_missing_dependency_error (test_prepare_pdb.NumericTests.test_missing_dependency_error) ... ok
+test_network_block (test_prepare_pdb.NumericTests.test_network_block) ... ok
+test_added_short_disulfide_blocks_recommendation (test_quality.StructureChecks.test_added_short_disulfide_blocks_recommendation) ... ok
+test_clash_beyond_fixed_cutoff (test_quality.StructureChecks.test_clash_beyond_fixed_cutoff) ... ok
+test_close_unbonded_sulfurs_are_reviewed (test_quality.StructureChecks.test_close_unbonded_sulfurs_are_reviewed) ... ok
+test_exclude_covalent_neighborhood (test_quality.StructureChecks.test_exclude_covalent_neighborhood) ... ok
+test_global_frame_detects_chain_translation (test_quality.StructureChecks.test_global_frame_detects_chain_translation) ... ok
+test_inverted_chirality (test_quality.StructureChecks.test_inverted_chirality) ... ok
+test_lost_and_preserved_disulfide (test_quality.StructureChecks.test_lost_and_preserved_disulfide) ... ok
+test_minimization_stops_before_energy_on_bad_ss (test_quality.StructureChecks.test_minimization_stops_before_energy_on_bad_ss) ... ok
+test_preserve_occupancy_and_b_factor (test_quality.StructureChecks.test_preserve_occupancy_and_b_factor) ... ok
+test_propka_terminal_group_not_sidechain (test_quality.StructureChecks.test_propka_terminal_group_not_sidechain) ... ok
+test_read_only_audit_real_protein (test_quality.StructureChecks.test_read_only_audit_real_protein) ... ok
+test_reference_lost_atom (test_quality.StructureChecks.test_reference_lost_atom) ... ok
+test_torsion_sign (test_quality.StructureChecks.test_torsion_sign) ... ok
+test_unavailable_is_not_approved (test_quality.StructureChecks.test_unavailable_is_not_approved) ... ok
+
+----------------------------------------------------------------------
+Ran 42 tests in 28.320s
+
+OK
