@@ -45,17 +45,17 @@ def main():
     args.output.parent.mkdir(parents=True,exist_ok=True)
     with zipfile.ZipFile(args.output,'x',compression=zipfile.ZIP_DEFLATED) as archive:
         for path in files:
-            info=zipfile.ZipInfo('pdb-docking-prep/'+path.relative_to(root).as_posix())
+            info=zipfile.ZipInfo('receptor-docking-mfcc-prep/'+path.relative_to(root).as_posix())
             info.external_attr=(0o755 if path.suffix=='.py' else 0o644)<<16
             info.compress_type=zipfile.ZIP_DEFLATED
             archive.writestr(info,path.read_bytes())
         for name,path in binaries.items():
-            archive.write(path,'pdb-docking-prep/'+name,compress_type=zipfile.ZIP_STORED)
-        archive.writestr('pdb-docking-prep/MANIFEST.json',json.dumps(manifest,indent=2)+'\n')
+            archive.write(path,'receptor-docking-mfcc-prep/'+name,compress_type=zipfile.ZIP_STORED)
+        archive.writestr('receptor-docking-mfcc-prep/MANIFEST.json',json.dumps(manifest,indent=2)+'\n')
     with zipfile.ZipFile(args.output) as archive:
         assert archive.testzip() is None
         for name,digest in manifest.items():
-            assert hashlib.sha256(archive.read('pdb-docking-prep/'+name)).hexdigest()==digest
+            assert hashlib.sha256(archive.read('receptor-docking-mfcc-prep/'+name)).hexdigest()==digest
     print(json.dumps({'zip':str(args.output.resolve()),'files':len(manifest)+1,
                       'sha256':hashlib.sha256(args.output.read_bytes()).hexdigest()},indent=2))
 

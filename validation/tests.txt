@@ -42,6 +42,6 @@ test_torsion_sign (test_quality.StructureChecks.test_torsion_sign) ... ok
 test_unavailable_is_not_approved (test_quality.StructureChecks.test_unavailable_is_not_approved) ... ok
 
 ----------------------------------------------------------------------
-Ran 42 tests in 28.265s
+Ran 42 tests in 28.653s
 
 OK

@@ -47,8 +47,8 @@
     "test_quality.StructureChecks.test_torsion_sign",
     "test_quality.StructureChecks.test_unavailable_is_not_approved"
   ],
-  "duration_seconds": 28.266,
-  "timestamp": "2026-12-14T16:08:22.557091+00:00",
+  "duration_seconds": 28.656,
+  "timestamp": "2026-12-14T16:16:26.859775+00:00",
   "python": "3.11.3",
   "versions": {
     "numpy": "2.4.6",
@@ -59,8 +59,8 @@
     "propka": "3.5.1"
   },
   "sha256": {
-    "scripts/build_package.py": "702a1e3d2478ae49e4a2589ef9f934f27e5f58c2284c10b71aabaf923ba4c6ea",
-    "scripts/instalar.py": "27fbbbef1a952d7ccfe83f9c0ab88e93fa5280fa15d78046f97baa2926b975b9",
+    "scripts/build_package.py": "240c2c676a3f1836413572c67204a5ac7aa6c4feb5d884cfbeb44b0a762805e5",
+    "scripts/instalar.py": "a66879407bacfe1fbd54cb62f8bcb0468f44c47d2bddc5b50fb7b042798cf6b4",
     "scripts/prepare_pdb.py": "3b9c9a782578fd7e0e375dad38817e5640294165d3f7cab4f53f2304192e5bf7",
     "scripts/quality.py": "2cd2e8b029291b100bb2106a7069e6713c2b9b6c8915131a030e3e3ef5cfb338",
     "tests/run_demo.py": "d0c3c7470507ea3fe050c20291b46499e5ab8871c372c1bd5894e4426d651400",

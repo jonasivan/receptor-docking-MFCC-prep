@@ -1,16 +1,16 @@
-# pdb-docking-prep para Claude Code
+# receptor-docking/MFCC-prep
 
 Skill pessoal para Claude Code no Windows x64. A versão 2.1.1 inspeciona e prepara receptores proteicos em PDB ou mmCIF. Gera relatórios locais de qualidade e sinaliza decisões que exigem revisão. O escopo termina antes do docking.
 
 ## Instalação pelo GitHub
 
-Pré-requisitos para a edição testada incluem Claude Code, Git e Python 3.11 de 64 bits com o inicializador `py`. Na página do repositório, copie a URL em **Code → HTTPS**. Em um repositório privado, use sua conta autorizada no Git. Evite colocar credenciais na URL.
+Pré-requisitos para a edição testada incluem Claude Code, Git e Python 3.11 de 64 bits com o inicializador `py`. O [repositório privado](https://github.com/jonasivan/receptor-docking-MFCC-prep) exige uma conta com acesso pelo GitHub. Evite colocar credenciais na URL.
 
 Abra o PowerShell e execute o bloco abaixo. O destino é a pasta de skills pessoais do Claude Code. Se já existir uma instalação, confira sua origem antes de prosseguir.
 
 ```powershell
-$url = Read-Host 'Cole a URL HTTPS do repositorio no GitHub'
-$destino = Join-Path $HOME '.claude\skills\pdb-docking-prep'
+$url = 'https://github.com/jonasivan/receptor-docking-MFCC-prep.git'
+$destino = Join-Path $HOME '.claude\skills\receptor-docking-mfcc-prep'
 if (Test-Path -LiteralPath $destino) { throw 'Destino existente. Veja a secao de atualizacao.' }
 git clone -- $url $destino
 if ($LASTEXITCODE -ne 0) { throw 'Falha ao clonar o repositorio.' }
@@ -21,20 +21,20 @@ A instalação baixa as dependências em um ambiente Python isolado. Os cálculo
 
 ## Uso
 
-Abra uma sessão do Claude Code na pasta de trabalho. Digite `/pdb-docking-prep` e confira se o comando aparece. Para inspecionar um arquivo, por exemplo, digite
+Abra uma sessão do Claude Code na pasta de trabalho. Digite `/receptor-docking/MFCC-prep` e confira se o comando aparece. Para inspecionar um arquivo, por exemplo, digite
 
 ```text
-/pdb-docking-prep "meu receptor.cif"
+/receptor-docking/MFCC-prep "meu receptor.cif"
 ```
 
-A primeira etapa deve apresentar a inspeção e as escolhas pendentes. Guarde as estruturas e os relatórios na pasta do caso, fora deste repositório. Consulte [o protocolo de decisões](references/PROTOCOL.md).
+O Claude Code também reconhece o atalho `/receptor-docking-mfcc-prep` pelo nome da pasta. A primeira etapa deve apresentar a inspeção e as escolhas pendentes. Guarde as estruturas e os relatórios na pasta do caso, fora deste repositório. Consulte [o protocolo de decisões](references/PROTOCOL.md).
 
 ## Atualização pelo GitHub
 
 Para a instalação feita com Git, revise a origem e obtenha as mudanças sem criar um merge local. Se houver alterações próprias, preserve-as antes de atualizar.
 
 ```powershell
-$destino = Join-Path $HOME '.claude\skills\pdb-docking-prep'
+$destino = Join-Path $HOME '.claude\skills\receptor-docking-mfcc-prep'
 git -C $destino remote get-url origin
 git -C $destino pull --ff-only
 if ($LASTEXITCODE -ne 0) { throw 'Atualizacao interrompida.' }
@@ -45,7 +45,7 @@ Reabra o Claude Code e verifique a versão exibida pelo instalador. A pasta `.ve
 
 ## Instalação alternativa por ZIP
 
-Extraia o conteúdo em `%USERPROFILE%\.claude\skills\pdb-docking-prep`. Confira se `SKILL.md` está diretamente nessa pasta. Execute o comando do instalador acima após definir `$destino`. Instalações por ZIP precisam de nova extração para receber versões futuras. O arquivo de código-fonte não contém dependências pré-instaladas.
+Extraia o conteúdo em `%USERPROFILE%\.claude\skills\receptor-docking-mfcc-prep`. Confira se `SKILL.md` está diretamente nessa pasta. Execute o comando do instalador acima após definir `$destino`. Instalações por ZIP precisam de nova extração para receber versões futuras. O arquivo de código-fonte não contém dependências pré-instaladas.
 
 Consulte a [documentação de skills do Claude Code](https://code.claude.com/docs/en/skills) e a [validação do programa](VALIDATION.md).
 

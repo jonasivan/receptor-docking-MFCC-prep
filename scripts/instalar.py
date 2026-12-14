@@ -27,7 +27,7 @@ def main():
     run("-m", "pip", "check")
     run("-c", "import numpy, openmm, pdbfixer, propka, scipy, MDAnalysis, gemmi")
     run("scripts/prepare_pdb.py", "--version")
-    print("Dependencias verificadas. Abra o Claude Code e use /pdb-docking-prep.")
+    print("Dependencias verificadas. Abra o Claude Code e use /receptor-docking/MFCC-prep.")
 
 
 if __name__ == "__main__":

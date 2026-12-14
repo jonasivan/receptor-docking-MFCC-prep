@@ -1,10 +1,10 @@
 ---
-name: pdb-docking-prep
+name: receptor-docking/MFCC-prep
 description: Inspecionar, reparar, auditar e minimizar estruturas locais PDB ou mmCIF de receptores proteicos para preparação de docking, com escolha explícita de cadeias, execução sem rede, auditoria de contatos e comparação com coordenadas originais. Usar para preparo estrutural; não para executar docking, predizer estruturas ou certificar alças modeladas.
 argument-hint: "[caminho do arquivo PDB ou mmCIF]"
 ---
 
-# Preparação guiada de receptores proteicos
+# receptor-docking/MFCC-prep
 
 Conduza `inspect → repair → minimize` com `scripts/prepare_pdb.py`. Use somente arquivos locais. O resultado é uma triagem estrutural documentada, não uma certificação de montagem biológica ou adequação ao docking.
 
