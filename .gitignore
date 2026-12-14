@@ -10,6 +10,7 @@ __pycache__/
 *.prep.json
 *.log
 wheels/
+caso/
 casos/
 results/
 .claude/

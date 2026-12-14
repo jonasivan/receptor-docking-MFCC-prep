@@ -69,7 +69,7 @@ Use [os critérios da versão 2.1](references/QUALITY.md) para interpretar os re
 
 ## Executar um caso
 
-Partindo da pasta do pacote, use um arquivo local e crie saídas novas. Os IDs `A` e `C` abaixo são exemplos de seleção, não uma recomendação universal.
+Para executar os comandos manualmente, abra o PowerShell na pasta do pacote. Substitua `caso/` pelos caminhos completos de uma pasta de trabalho externa. Selecione as cadeias de acordo com a inspeção. Os IDs `A` e `C` são ilustrativos.
 
 ```powershell
 & .\.venv\Scripts\python.exe scripts/prepare_pdb.py inspect --input "caso/receptor.cif" --json-out "caso/01-inspect.json"
