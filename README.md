@@ -17,7 +17,7 @@ if ($LASTEXITCODE -ne 0) { throw 'Falha ao clonar o repositorio.' }
 py -3.11 "$destino\scripts\instalar.py"
 ```
 
-A instalação baixa as dependências em um ambiente Python isolado, fora da pasta da skill: `%LOCALAPPDATA%\skill-envs\receptor-docking-mfcc-prep`. Use `--venv <pasta>` para outro local e `--wheels <pasta>` para instalar sem rede. Os cálculos usam arquivos locais. O uso do próprio Claude Code segue as configurações de acesso e privacidade da conta.
+A instalação baixa as dependências em um ambiente Python isolado, fora da pasta da skill: `%LOCALAPPDATA%\skill-envs\receptor-docking-mfcc-prep`. Use `--venv <pasta>` para outro local e registre o interpretador na chave `python` de `config.local.json` (por exemplo, `"python": "D:\\envs\\rdock\\Scripts\\python.exe"`), para que a skill o encontre. Use `--wheels <pasta>` para instalar sem rede; nesse modo o pip ignora índices e configurações remotas. Os cálculos usam arquivos locais. O uso do próprio Claude Code segue as configurações de acesso e privacidade da conta.
 
 Para gravar as demandas numa pasta padrão, copie [config.example.json](config.example.json) para `config.local.json` na pasta da skill e ajuste os caminhos. Esse arquivo fica fora do Git.
 
@@ -75,14 +75,16 @@ Use [os critérios da versão 2.1](references/QUALITY.md) para interpretar os re
 
 ## Executar um caso
 
-Para executar os comandos manualmente, abra o PowerShell na pasta do pacote. Substitua `caso/` pelos caminhos completos da pasta da demanda. Selecione as cadeias de acordo com a inspeção. Os IDs `A` e `C` são ilustrativos.
+Para executar os comandos manualmente, crie a demanda, copie o arquivo original para `01-entrada` e siga as subpastas. Selecione as cadeias de acordo com a inspeção. Os IDs `A` e `C` são ilustrativos.
 
 ```powershell
 $py = Join-Path $env:LOCALAPPDATA 'skill-envs\receptor-docking-mfcc-prep\Scripts\python.exe'
-& $py -X utf8 scripts/demanda.py nova --descricao "Receptor exemplo"
-& $py -X utf8 scripts/prepare_pdb.py inspect --input "caso/receptor.cif" --json-out "caso/01-inspect.json"
-& $py -X utf8 scripts/prepare_pdb.py repair --input "caso/receptor.cif" --output "caso/02-repaired.cif" --chains "A,C" --ph 7.4 --json-out "caso/02-repair.json" --report "caso/02-repair.md"
-& $py -X utf8 scripts/prepare_pdb.py minimize --input "caso/02-repaired.cif" --output "caso/03-minimized.cif" --restrain-backbone --restraint-k 1000 --max-steps 500 --json-out "caso/03-minimize.json" --report "caso/03-minimize.md"
+$skill = Join-Path $HOME '.claude\skills\receptor-docking-mfcc-prep'
+$d = (& $py -X utf8 "$skill\scripts\demanda.py" nova --descricao "Receptor exemplo" | Out-String | ConvertFrom-Json).pasta
+Copy-Item -LiteralPath 'C:\dados\receptor.cif' -Destination "$d\01-entrada\"
+& $py -X utf8 "$skill\scripts\prepare_pdb.py" inspect --input "$d\01-entrada\receptor.cif" --json-out "$d\02-processamento\inspect.json"
+& $py -X utf8 "$skill\scripts\prepare_pdb.py" repair --input "$d\01-entrada\receptor.cif" --output "$d\02-processamento\repaired.cif" --chains "A,C" --ph 7.4 --json-out "$d\02-processamento\repair.json" --report "$d\04-relatorios\repair.md"
+& $py -X utf8 "$skill\scripts\prepare_pdb.py" minimize --input "$d\02-processamento\repaired.cif" --output "$d\03-resultados\minimized.cif" --restrain-backbone --restraint-k 1000 --max-steps 500 --json-out "$d\05-validacao\minimize.json" --report "$d\04-relatorios\minimize.md"
 ```
 
 Execute cada etapa depois de revisar a anterior. No uso por agente, o protocolo de autorização do [SKILL.md](SKILL.md) continua aplicável. A linha de comando não contém um mecanismo de autenticação ou aprovação humana.

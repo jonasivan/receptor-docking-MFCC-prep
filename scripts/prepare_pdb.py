@@ -19,7 +19,7 @@ import sys
 import tempfile
 from unittest.mock import patch
 
-VERSION = "2.2.0"
+VERSION = "2.2.1"
 AA = set("ALA ARG ASN ASP CYS GLN GLU GLY HIS ILE LEU LYS MET PHE PRO SER THR TRP TYR VAL".split())
 WATER = {"HOH", "WAT", "SOL", "TIP3"}
 BACKBONE = {"N", "CA", "C", "O"}

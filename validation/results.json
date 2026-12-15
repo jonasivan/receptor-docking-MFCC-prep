@@ -1,11 +1,15 @@
 {
-  "tests_run": 56,
+  "tests_run": 60,
   "failures": 0,
   "errors": 0,
   "skipped": 0,
   "passed": [
+    "test_demanda.Demandas.test_ano_invalido_e_argumentos",
     "test_demanda.Demandas.test_anos_independentes",
+    "test_demanda.Demandas.test_concorrencia_ids_unicos",
+    "test_demanda.Demandas.test_config_invalida",
     "test_demanda.Demandas.test_config_local",
+    "test_demanda.Demandas.test_demandas_aponta_para_arquivo",
     "test_demanda.Demandas.test_estrutura_criada",
     "test_demanda.Demandas.test_ignora_pastas_fora_do_padrao",
     "test_demanda.Demandas.test_listar",
@@ -61,8 +65,8 @@
     "test_release_metadata.ReleaseMetadata.test_skill_name_is_valid",
     "test_release_metadata.ReleaseMetadata.test_version_format"
   ],
-  "duration_seconds": 32.937,
-  "timestamp": "2026-12-14T23:25:17.909330+00:00",
+  "duration_seconds": 31.843,
+  "timestamp": "2026-12-15T02:47:41.156756+00:00",
   "python": "3.11.3",
   "versions": {
     "numpy": "2.4.6",
@@ -73,13 +77,13 @@
     "propka": "3.5.1"
   },
   "sha256": {
-    "scripts/build_package.py": "46b98cd8c18be4cef51cc2b0ddd8d50534026b53c1e3d538c8d5ae2a13301ed3",
-    "scripts/demanda.py": "bc28d468edcd093e733f6c65ac0d6cdb695be57afca4344712efb30ac9dbd23b",
-    "scripts/instalar.py": "f6a16134e7d04994ce31bc9268284eae7d303ef549cf674349be4d1255f8ed3b",
-    "scripts/prepare_pdb.py": "252f92c8e899d3213dd8d6cd7d02fb6696bfab40a5d3e32029da4d2cf9a70992",
+    "scripts/build_package.py": "60664aa19cfa8becee79d75ebde5dfb78a763e0e9c456912bf76d7f120d3d968",
+    "scripts/demanda.py": "5a5b51d5aaf2f926553133419f665e95fdccdd9141d33ca665ca79aed449b999",
+    "scripts/instalar.py": "ef12d59fe24f780a87749aae7b13a3d152bc565f828e39b64e2242e9ed10f547",
+    "scripts/prepare_pdb.py": "30500a836b68ee008929b648ab032f040450f94fc5d008949a90fb39bcd546fc",
     "scripts/quality.py": "2cd2e8b029291b100bb2106a7069e6713c2b9b6c8915131a030e3e3ef5cfb338",
     "tests/run_demo.py": "d0c3c7470507ea3fe050c20291b46499e5ab8871c372c1bd5894e4426d651400",
-    "tests/test_demanda.py": "ae74beca6ae7acf3f24d3d8dc15804f22e7ea2319188f65689261b5c037f35b9",
+    "tests/test_demanda.py": "a1978aba63c1896db6543b27c163a108d879b62f7c6b8f4a15a726ee6d735837",
     "tests/test_prepare_pdb.py": "52937efc9688a04e8b4475300843173fe623aef11585599f627e121b12d91d78",
     "tests/test_quality.py": "b28a7c0d02cc5ffe7a06546ea861ad86744f5c63aec20a41d52d224fac5bfdc0",
     "tests/test_release_metadata.py": "62c64be9ecb096736933b046c6e8bf97e53e7fc873dd7491617b2fe1fa76d8f5",

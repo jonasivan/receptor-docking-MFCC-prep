@@ -1,5 +1,9 @@
+test_ano_invalido_e_argumentos (test_demanda.Demandas.test_ano_invalido_e_argumentos) ... ok
 test_anos_independentes (test_demanda.Demandas.test_anos_independentes) ... ok
+test_concorrencia_ids_unicos (test_demanda.Demandas.test_concorrencia_ids_unicos) ... ok
+test_config_invalida (test_demanda.Demandas.test_config_invalida) ... ok
 test_config_local (test_demanda.Demandas.test_config_local) ... ok
+test_demandas_aponta_para_arquivo (test_demanda.Demandas.test_demandas_aponta_para_arquivo) ... ok
 test_estrutura_criada (test_demanda.Demandas.test_estrutura_criada) ... ok
 test_ignora_pastas_fora_do_padrao (test_demanda.Demandas.test_ignora_pastas_fora_do_padrao) ... ok
 test_listar (test_demanda.Demandas.test_listar) ... ok
@@ -56,6 +60,6 @@ test_skill_name_is_valid (test_release_metadata.ReleaseMetadata.test_skill_name_
 test_version_format (test_release_metadata.ReleaseMetadata.test_version_format) ... ok
 
 ----------------------------------------------------------------------
-Ran 56 tests in 32.940s
+Ran 60 tests in 31.837s
 
 OK

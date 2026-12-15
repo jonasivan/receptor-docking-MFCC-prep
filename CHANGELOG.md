@@ -2,6 +2,15 @@
 
 O arquivo `VERSION` é a fonte da versão vigente. A tag Git `vX.Y.Z` e o ZIP de distribuição usam o mesmo número.
 
+## 2.2.1 — 2026-12-14
+
+Correções apontadas por auditoria independente (Codex), sem mudança nos algoritmos:
+
+- `demanda.py`: trava contra números repetidos em criações simultâneas; a pasta só aparece depois de criada por inteiro; validação de `config.local.json`; erros de argumentos e de arquivo sempre em JSON com código 2; `--ano 0` passa a ser recusado.
+- `instalar.py`: modo `--wheels` ignora índices e configurações remotas do pip; mensagens indicam a etapa que falhou e como recuperar um ambiente incompleto.
+- `build_package.py`: removida a opção `--wheels`, que dependia de arquivos inexistentes.
+- Documentação: base dos caminhos, ambiente personalizado (chave `python` de `config.local.json`), comandos de demanda que funcionam de qualquer pasta e exemplo manual com as subpastas da demanda.
+
 ## 2.2.0 — 2026-12-14
 
 - Nome da skill padronizado como `receptor-docking-mfcc-prep`, igual ao da pasta. O formato anterior, com barra e maiúsculas, não é um nome válido de skill.

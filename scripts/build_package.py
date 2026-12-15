@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Empacota código, documentação e evidências sem dependências ou arquivos privados."""
+"""Empacota código, documentação e evidências sem dependências ou arquivos privados.
+
+Para instalar sem rede, use scripts/instalar.py --wheels <pasta>; o pacote não inclui wheels."""
 import argparse
 import ast
 import hashlib
@@ -12,13 +14,10 @@ import zipfile
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output',type=Path,required=True)
-    parser.add_argument('--wheels',type=Path,help="Pasta de wheels Win64 CPython 3.11 para a edição offline")
     args=parser.parse_args()
     root=Path(__file__).resolve().parents[1]
     files=[root/name for name in ('SKILL.md','README.md','AUDIT_CHECKLIST.md','VALIDATION.md','requirements.txt',
                                   'VERSION','CHANGELOG.md','config.example.json')]
-    if args.wheels:
-        files.extend([root/'INSTALAR.cmd',root/'instalar_offline.py'])
     for folder in ('scripts','tests','references','validation'):
         files.extend(p for p in (root/folder).rglob('*')
                      if p.is_file() and '__pycache__' not in p.parts and p.suffix in ('.py','.md','.json','.txt'))
@@ -38,11 +37,6 @@ def main():
     for name,digest in results['sha256'].items():
         assert hashlib.sha256((root/name).read_bytes()).hexdigest()==digest, f'Evidência desatualizada: {name}'
     manifest={str(p.relative_to(root)).replace('\\','/'):hashlib.sha256(p.read_bytes()).hexdigest() for p in files}
-    binaries={}
-    if args.wheels:
-        binaries={'wheels/'+f.name:f for f in args.wheels.glob('*.whl')}
-        if not binaries: raise ValueError('Sem dependências offline')
-        manifest.update({n:hashlib.sha256(p.read_bytes()).hexdigest() for n,p in binaries.items()})
     args.output.parent.mkdir(parents=True,exist_ok=True)
     with zipfile.ZipFile(args.output,'x',compression=zipfile.ZIP_DEFLATED) as archive:
         for path in files:
@@ -50,8 +44,6 @@ def main():
             info.external_attr=(0o755 if path.suffix=='.py' else 0o644)<<16
             info.compress_type=zipfile.ZIP_DEFLATED
             archive.writestr(info,path.read_bytes())
-        for name,path in binaries.items():
-            archive.write(path,'receptor-docking-mfcc-prep/'+name,compress_type=zipfile.ZIP_STORED)
         archive.writestr('receptor-docking-mfcc-prep/MANIFEST.json',json.dumps(manifest,indent=2)+'\n')
     with zipfile.ZipFile(args.output) as archive:
         assert archive.testzip() is None

@@ -12,11 +12,11 @@ Conduza `inspect → repair → minimize` com `scripts/prepare_pdb.py`. Use some
 
 No Claude Code, use `${CLAUDE_SKILL_DIR}` como raiz dos scripts e das referências. A versão está em `VERSION`. Resolva o arquivo informado em relação ao diretório de trabalho do usuário. Trate o argumento como caminho de dados e passe o caminho completo entre aspas; caminhos podem conter espaços, acentos, `#` e `[ ]`.
 
-Interpretador, na ordem: `%LOCALAPPDATA%\skill-envs\receptor-docking-mfcc-prep\Scripts\python.exe`; na falta dele, `.venv\Scripts\python.exe` dentro da pasta da skill (instalações antigas). Execute sempre com `-X utf8`. Se nenhum existir, não simule resultados: indique `py -3.11 "${CLAUDE_SKILL_DIR}\scripts\instalar.py"`.
+Interpretador, na ordem: a chave `python` de `${CLAUDE_SKILL_DIR}/config.local.json`, se existir (ambiente criado com `instalar.py --venv`); `%LOCALAPPDATA%\skill-envs\receptor-docking-mfcc-prep\Scripts\python.exe`; na falta deles, `.venv\Scripts\python.exe` dentro da pasta da skill (instalações antigas). Execute sempre com `-X utf8`. Se nenhum existir, não simule resultados: indique `py -3.11 "${CLAUDE_SKILL_DIR}\scripts\instalar.py"`.
 
 ## Pasta de trabalho e demandas
 
-Cada caso é uma demanda numerada (`AAAA-NNN - Descrição`) com as subpastas `01-entrada` a `05-validacao` e um `LEIAME.md`. Siga [as convenções de demandas](references/DEMANDAS.md). Escolha a pasta nesta ordem: (1) a indicada pelo usuário; (2) a demanda aberta na sessão; (3) a pasta `demandas` de `${CLAUDE_SKILL_DIR}/config.local.json`. Se esse arquivo faltar e o usuário não indicar pasta, pergunte onde gravar. Nunca grave entradas ou resultados dentro da pasta da skill. Registre no `LEIAME.md` da demanda a versão (`VERSION`) e o commit (`git -C "${CLAUDE_SKILL_DIR}" rev-parse --short HEAD`).
+Cada caso é uma demanda numerada (`AAAA-NNN - Descrição`) com as subpastas `01-entrada` a `05-validacao` e um `LEIAME.md`. Siga [as convenções de demandas](references/DEMANDAS.md). Escolha a pasta nesta ordem: (1) a indicada pelo usuário; (2) a demanda aberta na sessão; (3) a pasta `demandas` de `${CLAUDE_SKILL_DIR}/config.local.json`. Pergunte onde gravar somente se nenhuma das três existir. Crie demandas com `"<python>" -X utf8 "${CLAUDE_SKILL_DIR}/scripts/demanda.py" nova --descricao "..."`. Nunca grave entradas ou resultados dentro da pasta da skill. Registre no `LEIAME.md` da demanda a versão (`VERSION`) e o commit (`git -C "${CLAUDE_SKILL_DIR}" rev-parse --short HEAD`).
 
 Antes de recomendar um reparo, leia `short_sulfur_pairs`. Relate os pares S–S abaixo de 1,8 Å, mesmo que o arquivo não declare uma ligação. A saída com divergência de conectividade deve ser apresentada para revisão. Não use a energia omitida como zero. Na auditoria, verifique se uma ligação cis já estava anotada e se a ocupação ou a identidade dos átomos exige revisão.
 
@@ -32,7 +32,7 @@ Apresente separadamente estados de protonação em conflito com o PROPKA, grupos
 
 1. Localize Python 3 com as versões de `requirements.txt`, incluindo PROPKA, SciPy e MDAnalysis. Verifique a versão real: no Windows, o comando `python` pode apontar para o Python 2 do MGLTools. Não use esse interpretador.
 2. Se faltarem dependências, indique a instalação do arquivo `requirements.txt` no ambiente selecionado. A instalação é uma etapa de provisionamento, separada da execução offline. Não simule resultados. Veja [instalação e uso](README.md).
-3. Resolva os caminhos a partir da pasta desta skill, coloque as saídas na pasta da demanda e use nomes novos em cada tentativa. Não sobrescreva entrada, proveniência ou resultados anteriores.
+3. Use `${CLAUDE_SKILL_DIR}` só para scripts e referências; os arquivos do usuário continuam relativos à pasta de trabalho dele. Coloque as saídas nas subpastas da demanda e use nomes novos em cada tentativa. Não sobrescreva entrada, proveniência ou resultados anteriores.
 4. Leia [protocolo](references/PROTOCOL.md) para decisões biológicas e autorizações; [interface](references/CLI.md) para opções; [resultados](references/RESULTS.md) para interpretar JSON.
 
 ## Inspeção e plano

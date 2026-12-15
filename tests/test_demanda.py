@@ -105,6 +105,43 @@ class Demandas(unittest.TestCase):
         self.assertEqual([d["estado"] for d in lista], ["Planejada", "Concluída"])
         self.assertEqual(lista[1]["titulo"], "Dois")
 
+    def test_concorrencia_ids_unicos(self):
+        procs = [subprocess.Popen([sys.executable, "-X", "utf8", str(SCRIPT), "nova", "--descricao", f"Paralela {i}",
+                                   "--demandas", str(self.dem), "--ano", "2026"],
+                                  stdout=subprocess.PIPE, stderr=subprocess.PIPE) for i in range(6)]
+        ids = []
+        for p in procs:
+            out, _ = p.communicate(timeout=60)
+            self.assertEqual(p.returncode, 0)
+            ids.append(json.loads(out.decode("utf-8"))["id"])
+        self.assertEqual(sorted(ids), [f"2026-{n:03d}" for n in range(1, 7)])
+        self.assertFalse(any(p.name.startswith(".") for p in self.dem.iterdir()))
+
+    def test_ano_invalido_e_argumentos(self):
+        codigo, erro = self.nova("X", "--ano", "0")
+        self.assertEqual(codigo, 2)
+        self.assertIn("Ano", erro["erro"])
+        codigo, erro = rodar(SCRIPT, "nova")
+        self.assertEqual(codigo, 2)
+        self.assertIn("Argumentos inválidos", erro["erro"])
+
+    def test_config_invalida(self):
+        skill, script = self.copia_isolada()
+        cfg = skill / "config.local.json"
+        for conteudo, trecho in (("{ruim", "JSON válido"), ('{"demandas": null}', "'demandas'"), ('{"demandas": ""}', "'demandas'")):
+            cfg.write_text(conteudo, encoding="utf-8")
+            codigo, erro = rodar(script, "info")
+            self.assertEqual(codigo, 2, conteudo)
+            self.assertIn(trecho, erro["erro"])
+
+    def test_demandas_aponta_para_arquivo(self):
+        self.base.mkdir(parents=True)
+        arquivo = self.base / "nao-e-pasta.txt"
+        arquivo.write_text("x", encoding="utf-8")
+        codigo, erro = self.nova("X", pasta=arquivo)
+        self.assertEqual(codigo, 2)
+        self.assertIn("não é uma pasta", erro["erro"])
+
     def test_pastas_independentes(self):
         outra = self.base / "outra pasta [b]" / "demandas"
         self.nova("A1", "--ano", "2026")

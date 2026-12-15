@@ -1,4 +1,5 @@
 {
   "pasta_central": "C:\\Users\\<USUARIO>\\Documents\\<PASTA-DE-PROJETOS>\\[skill] receptor-docking",
-  "demandas": "C:\\Users\\<USUARIO>\\Documents\\<PASTA-DE-PROJETOS>\\[skill] receptor-docking\\demandas"
+  "demandas": "C:\\Users\\<USUARIO>\\Documents\\<PASTA-DE-PROJETOS>\\[skill] receptor-docking\\demandas",
+  "python": "opcional: caminho de Scripts\\python.exe se o ambiente foi criado com --venv; apague esta linha se usar o padrão"
 }

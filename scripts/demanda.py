@@ -7,10 +7,13 @@ Pasta de demandas: --demandas > chave "demandas" de config.local.json na raiz da
 import argparse
 import datetime
 import json
+import os
 import platform
 import re
+import shutil
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -18,10 +21,16 @@ SKILL = "receptor-docking-mfcc-prep"
 SUBPASTAS = ("01-entrada", "02-processamento", "03-resultados", "04-relatorios", "05-validacao")
 PADRAO = re.compile(r"^(\d{4})-(\d{3}) - .+$")
 PROIBIDOS = re.compile(r'[<>:"/\\|?*\x00-\x1f]')
+TRAVA = ".demanda.lock"
 
 
 class Erro(Exception):
     pass
+
+
+class Parser(argparse.ArgumentParser):
+    def error(self, message):
+        raise Erro(f"Argumentos inválidos: {message}")
 
 
 def emitir(dados):
@@ -29,7 +38,9 @@ def emitir(dados):
 
 
 def pasta_demandas(arg):
-    if arg:
+    if arg is not None:
+        if not arg.strip():
+            raise Erro("--demandas não pode ser vazio.")
         pasta, origem = Path(arg), "argumento"
     else:
         cfg = ROOT / "config.local.json"
@@ -37,13 +48,20 @@ def pasta_demandas(arg):
             raise Erro("Pasta de demandas não definida. Informe --demandas ou crie config.local.json "
                        "na pasta da skill a partir de config.example.json.")
         try:
-            valor = json.loads(cfg.read_text(encoding="utf-8"))["demandas"]
-        except (ValueError, KeyError, TypeError) as exc:
-            raise Erro(f"config.local.json inválido: falta a chave 'demandas' ({exc}).")
+            dados = json.loads(cfg.read_text(encoding="utf-8"))
+        except OSError as exc:
+            raise Erro(f"Não foi possível ler config.local.json: {exc}")
+        except ValueError as exc:
+            raise Erro(f"config.local.json não é JSON válido: {exc}")
+        valor = dados.get("demandas") if isinstance(dados, dict) else None
+        if not isinstance(valor, str) or not valor.strip():
+            raise Erro("config.local.json precisa da chave 'demandas' com um caminho não vazio.")
         pasta, origem = Path(valor), "config.local.json"
     pasta = pasta.expanduser().resolve()
     if pasta == ROOT or ROOT in pasta.parents:
         raise Erro("A pasta de demandas não pode ficar dentro da pasta da skill.")
+    if pasta.exists() and not pasta.is_dir():
+        raise Erro(f"O caminho de demandas não é uma pasta: {pasta}")
     return pasta, origem
 
 
@@ -98,26 +116,64 @@ def leiame(ident, titulo):
     return "\n".join(linhas)
 
 
+class Trava:
+    """Trava exclusiva na pasta de demandas, para que duas chamadas não recebam o mesmo número."""
+
+    def __init__(self, pasta, espera=15.0, validade=120.0):
+        self.arq, self.espera, self.validade = pasta / TRAVA, espera, validade
+
+    def __enter__(self):
+        limite = time.monotonic() + self.espera
+        while True:
+            try:
+                fd = os.open(self.arq, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+                os.write(fd, str(os.getpid()).encode())
+                os.close(fd)
+                return self
+            except FileExistsError:
+                try:
+                    if time.time() - self.arq.stat().st_mtime > self.validade:
+                        self.arq.unlink()
+                        continue
+                except FileNotFoundError:
+                    continue
+                if time.monotonic() > limite:
+                    raise Erro(f"Outra criação de demanda está em andamento ({self.arq}). Tente de novo.")
+                time.sleep(0.1)
+
+    def __exit__(self, *exc):
+        try:
+            self.arq.unlink()
+        except FileNotFoundError:
+            pass
+
+
 def nova(args):
     pasta, _ = pasta_demandas(args.demandas)
     titulo = sanear(args.descricao)
-    ano = args.ano or datetime.date.today().year
+    ano = datetime.date.today().year if args.ano is None else args.ano
     if not 1000 <= ano <= 9999:
-        raise Erro("Ano inválido.")
+        raise Erro("Ano inválido: use quatro dígitos.")
     ano = f"{ano:04d}"
-    numero = max((n for a, n, _ in existentes(pasta) if a == ano), default=0) + 1
-    if numero > 999:
-        raise Erro(f"Numeração de {ano} esgotada.")
-    ident = f"{ano}-{numero:03d}"
     pasta.mkdir(parents=True, exist_ok=True)
-    destino = pasta / f"{ident} - {titulo}"
-    try:
-        destino.mkdir(exist_ok=False)
-    except FileExistsError:
-        raise Erro(f"A pasta já existe: {destino}")
-    for sub in SUBPASTAS:
-        (destino / sub).mkdir()
-    (destino / "LEIAME.md").write_text(leiame(ident, titulo), encoding="utf-8")
+    with Trava(pasta):
+        numero = max((n for a, n, _ in existentes(pasta) if a == ano), default=0) + 1
+        if numero > 999:
+            raise Erro(f"Numeração de {ano} esgotada.")
+        ident = f"{ano}-{numero:03d}"
+        destino = pasta / f"{ident} - {titulo}"
+        if destino.exists():
+            raise Erro(f"A pasta já existe: {destino}")
+        temp = pasta / f".criando-{ident}-{os.getpid()}"
+        try:
+            temp.mkdir()
+            for sub in SUBPASTAS:
+                (temp / sub).mkdir()
+            (temp / "LEIAME.md").write_text(leiame(ident, titulo), encoding="utf-8")
+            temp.rename(destino)
+        except BaseException:
+            shutil.rmtree(temp, ignore_errors=True)
+            raise
     emitir({"id": ident, "pasta": str(destino)})
 
 
@@ -140,8 +196,8 @@ def info(args):
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    sub = parser.add_subparsers(dest="comando", required=True)
+    parser = Parser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = parser.add_subparsers(dest="comando", required=True, parser_class=Parser)
     p = sub.add_parser("nova", help="cria a próxima demanda")
     p.add_argument("--descricao", required=True)
     p.add_argument("--ano", type=int)
@@ -150,11 +206,14 @@ def main(argv=None):
     sub.add_parser("info", help="mostra a pasta de demandas em uso").set_defaults(func=info)
     for nome in ("nova", "listar", "info"):
         sub.choices[nome].add_argument("--demandas", help="pasta de demandas")
-    args = parser.parse_args(argv)
     try:
+        args = parser.parse_args(argv)
         args.func(args)
     except Erro as exc:
         print(json.dumps({"erro": str(exc)}, ensure_ascii=False), file=sys.stderr)
+        return 2
+    except OSError as exc:
+        print(json.dumps({"erro": f"Falha de arquivo: {exc}"}, ensure_ascii=False), file=sys.stderr)
         return 2
     return 0
 

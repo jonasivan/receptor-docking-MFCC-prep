@@ -39,20 +39,37 @@ def main():
         env.parent.mkdir(parents=True, exist_ok=True)
         venv.create(env, with_pip=True)
     if not python.is_file() or not (env / "pyvenv.cfg").is_file():
-        raise SystemExit(f"A pasta {env} existe, mas nao e um ambiente Python valido; revise-a.")
+        raise SystemExit(f"A pasta {env} existe, mas nao e um ambiente Python completo (talvez uma instalacao "
+                         "interrompida). Renomeie ou remova essa pasta e rode o instalador de novo.")
 
-    def run(*cmd):
-        subprocess.run([str(python), "-I", "-X", "utf8", *cmd], cwd=root, check=True)
+    environ = None
+    if args.wheels:
+        wheels = args.wheels.resolve()
+        if not wheels.is_dir() or not any(wheels.glob("*.whl")):
+            raise SystemExit(f"Pasta de wheels inexistente ou sem arquivos .whl: {wheels}")
+        # Modo sem rede: ignora configuracoes e variaveis do pip que poderiam apontar para indices remotos.
+        environ = {k: v for k, v in os.environ.items() if not k.upper().startswith("PIP_")}
+        environ.update(PIP_CONFIG_FILE=os.devnull, PIP_NO_INDEX="1")
 
-    run("-c", "import sys, struct; sys.exit(0 if sys.version_info[:2]==(3,11) "
+    def run(etapa, *cmd):
+        try:
+            subprocess.run([str(python), "-I", "-X", "utf8", *cmd], cwd=root, check=True, env=environ)
+        except subprocess.CalledProcessError as exc:
+            raise SystemExit(f"Falha na etapa '{etapa}' (codigo {exc.returncode}) com {python}.")
+
+    run("verificar Python 3.11 64 bits em ambiente isolado",
+        "-c", "import sys, struct; sys.exit(0 if sys.version_info[:2]==(3,11) "
         "and struct.calcsize('P')==8 and sys.prefix != sys.base_prefix else 1)")
+    if subprocess.run([str(python), "-I", "-m", "pip", "--version"], capture_output=True).returncode != 0:
+        # Ambiente criado sem pip (por exemplo, instalacao interrompida): recupera com o ensurepip local.
+        run("recuperar o pip do ambiente", "-m", "ensurepip", "--upgrade")
     pip = ["-m", "pip", "install", "--disable-pip-version-check", "-r", "requirements.txt"]
     if args.wheels:
-        pip += ["--no-index", "--find-links", str(args.wheels.resolve())]
-    run(*pip)
-    run("-m", "pip", "check")
-    run("-c", "import numpy, openmm, pdbfixer, propka, scipy, MDAnalysis, gemmi")
-    run("scripts/prepare_pdb.py", "--version")
+        pip += ["--no-index", "--find-links", str(wheels)]
+    run("instalar dependencias", *pip)
+    run("verificar dependencias (pip check)", "-m", "pip", "check")
+    run("importar bibliotecas", "-c", "import numpy, openmm, pdbfixer, propka, scipy, MDAnalysis, gemmi")
+    run("executar o programa", "scripts/prepare_pdb.py", "--version")
     print(f"Ambiente: {python}")
     print(f"Dependencias verificadas. Abra o Claude Code e use /{SKILL}.")
 

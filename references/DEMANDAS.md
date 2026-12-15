@@ -19,15 +19,17 @@ Escolha a pasta nesta ordem:
 
 Sem nenhuma delas, pergunte ao usuário. O arquivo `config.local.json` é local e fica fora do Git; o modelo é `config.example.json`.
 
-Comandos (com o Python do ambiente da skill):
+Comandos, que funcionam de qualquer pasta (troque `$py` se o ambiente estiver em outro local, como indicado na chave `python` de `config.local.json`):
 
 ```powershell
-python scripts/demanda.py nova --descricao "Receptor exemplo cadeia A"
-python scripts/demanda.py listar
-python scripts/demanda.py info
+$py = Join-Path $env:LOCALAPPDATA 'skill-envs\receptor-docking-mfcc-prep\Scripts\python.exe'
+$skill = Join-Path $HOME '.claude\skills\receptor-docking-mfcc-prep'
+& $py -X utf8 "$skill\scripts\demanda.py" nova --descricao "Receptor exemplo cadeia A"
+& $py -X utf8 "$skill\scripts\demanda.py" listar
+& $py -X utf8 "$skill\scripts\demanda.py" info
 ```
 
-Todos aceitam `--demandas <pasta>`. `nova` aceita `--ano AAAA`. A saída é JSON; erros saem com código 2.
+Todos aceitam `--demandas <pasta>`. `nova` aceita `--ano AAAA`. A saída é JSON; erros saem em JSON com código 2. `nova` usa uma trava na pasta de demandas para que duas chamadas simultâneas não recebam o mesmo número, e só torna a pasta visível depois de criada por inteiro.
 
 ## Subpastas
 
