@@ -4,7 +4,9 @@ O arquivo `VERSION` é a fonte da versão vigente. A tag Git `vX.Y.Z` e o ZIP de
 
 ## Próxima versão (ainda não lançada)
 
-- README reescrito em linguagem simples, para quem não é da área. Os detalhes técnicos passaram para `references/MANUAL.md`. Sem mudança nos programas.
+- README reescrito em linguagem simples, para quem não é da área. Os detalhes técnicos passaram para `references/MANUAL.md`.
+- Licença MIT (`LICENSE`), incluída também no pacote de `build_package.py`.
+- Sem mudança no preparo das estruturas.
 
 ## 2.2.1 — 2026-12-14
 

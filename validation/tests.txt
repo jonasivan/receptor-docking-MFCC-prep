@@ -60,6 +60,6 @@ test_skill_name_is_valid (test_release_metadata.ReleaseMetadata.test_skill_name_
 test_version_format (test_release_metadata.ReleaseMetadata.test_version_format) ... ok
 
 ----------------------------------------------------------------------
-Ran 60 tests in 31.837s
+Ran 60 tests in 32.570s
 
 OK

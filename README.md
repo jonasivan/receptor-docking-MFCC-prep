@@ -145,6 +145,12 @@ py -3.11 "$HOME\.claude\skills\receptor-docking-mfcc-prep\scripts\instalar.py"
 
 Os cálculos são feitos no seu computador, e a ferramenta não envia suas estruturas para o GitHub. Já o que aparece na conversa com o Claude é tratado conforme as configurações de privacidade da sua conta.
 
+## Licença
+
+Você pode usar, copiar, modificar e redistribuir esta ferramenta de graça, inclusive para fins comerciais, desde que mantenha o aviso de autoria. Ela é oferecida sem garantia. Esse é o resumo da [licença MIT](LICENSE); o que vale é o texto completo.
+
+Os componentes baixados na instalação, como o OpenMM, têm licenças próprias. Veja os [avisos do OpenMM](references/OpenMM-Licenses.txt).
+
 ## Para quem quer mais detalhes
 
 - [Manual técnico](references/MANUAL.md): uso sem o Claude, opções de instalação, testes e limites.

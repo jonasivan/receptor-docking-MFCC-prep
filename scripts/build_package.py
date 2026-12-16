@@ -17,7 +17,7 @@ def main():
     args=parser.parse_args()
     root=Path(__file__).resolve().parents[1]
     files=[root/name for name in ('SKILL.md','README.md','AUDIT_CHECKLIST.md','VALIDATION.md','requirements.txt',
-                                  'VERSION','CHANGELOG.md','config.example.json')]
+                                  'VERSION','CHANGELOG.md','config.example.json','LICENSE')]
     for folder in ('scripts','tests','references','validation'):
         files.extend(p for p in (root/folder).rglob('*')
                      if p.is_file() and '__pycache__' not in p.parts and p.suffix in ('.py','.md','.json','.txt'))

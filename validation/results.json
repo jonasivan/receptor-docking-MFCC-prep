@@ -65,8 +65,8 @@
     "test_release_metadata.ReleaseMetadata.test_skill_name_is_valid",
     "test_release_metadata.ReleaseMetadata.test_version_format"
   ],
-  "duration_seconds": 31.843,
-  "timestamp": "2026-12-15T02:47:41.156756+00:00",
+  "duration_seconds": 32.562,
+  "timestamp": "2026-12-16T15:01:41.512043+00:00",
   "python": "3.11.3",
   "versions": {
     "numpy": "2.4.6",
@@ -77,7 +77,7 @@
     "propka": "3.5.1"
   },
   "sha256": {
-    "scripts/build_package.py": "60664aa19cfa8becee79d75ebde5dfb78a763e0e9c456912bf76d7f120d3d968",
+    "scripts/build_package.py": "bc56615626834dd832f33f77e03c456ba4634b93f88c4999155b1e9cd7301bad",
     "scripts/demanda.py": "5a5b51d5aaf2f926553133419f665e95fdccdd9141d33ca665ca79aed449b999",
     "scripts/instalar.py": "ef12d59fe24f780a87749aae7b13a3d152bc565f828e39b64e2242e9ed10f547",
     "scripts/prepare_pdb.py": "30500a836b68ee008929b648ab032f040450f94fc5d008949a90fb39bcd546fc",
