@@ -31,7 +31,7 @@ Apresente separadamente estados de protonação em conflito com o PROPKA, grupos
 ## Antes de executar
 
 1. Localize Python 3 com as versões de `requirements.txt`, incluindo PROPKA, SciPy e MDAnalysis. Verifique a versão real: no Windows, o comando `python` pode apontar para o Python 2 do MGLTools. Não use esse interpretador.
-2. Se faltarem dependências, indique a instalação do arquivo `requirements.txt` no ambiente selecionado. A instalação é uma etapa de provisionamento, separada da execução offline. Não simule resultados. Veja [instalação e uso](README.md).
+2. Se faltarem dependências, indique a instalação do arquivo `requirements.txt` no ambiente selecionado. A instalação é uma etapa de provisionamento, separada da execução offline. Não simule resultados. Veja [instalação](README.md) e [manual técnico](references/MANUAL.md).
 3. Use `${CLAUDE_SKILL_DIR}` só para scripts e referências; os arquivos do usuário continuam relativos à pasta de trabalho dele. Coloque as saídas nas subpastas da demanda e use nomes novos em cada tentativa. Não sobrescreva entrada, proveniência ou resultados anteriores.
 4. Leia [protocolo](references/PROTOCOL.md) para decisões biológicas e autorizações; [interface](references/CLI.md) para opções; [resultados](references/RESULTS.md) para interpretar JSON.
 

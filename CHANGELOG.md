@@ -2,6 +2,10 @@
 
 O arquivo `VERSION` é a fonte da versão vigente. A tag Git `vX.Y.Z` e o ZIP de distribuição usam o mesmo número.
 
+## Próxima versão (ainda não lançada)
+
+- README reescrito em linguagem simples, para quem não é da área. Os detalhes técnicos passaram para `references/MANUAL.md`. Sem mudança nos programas.
+
 ## 2.2.1 — 2026-12-14
 
 Correções apontadas por auditoria independente (Codex), sem mudança nos algoritmos:
