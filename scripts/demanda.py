@@ -2,7 +2,9 @@
 """Cria e lista demandas numeradas (AAAA-NNN - Descrição) da skill receptor-docking-mfcc-prep.
 
 Subcomandos: nova, listar, info. Saída em JSON no stdout; erros em JSON no stderr, código 2.
-Pasta de demandas: --demandas > chave "demandas" de config.local.json na raiz da skill.
+Pasta de demandas, na ordem: --demandas; chave "demandas" de
+~/.claude/skill-config/receptor-docking-mfcc-prep.json; chave "demandas" de config.local.json
+na raiz da skill. O arquivo fora da pasta da skill vale também para a cópia instalada como plugin.
 """
 import argparse
 import datetime
@@ -37,26 +39,51 @@ def emitir(dados):
     print(json.dumps(dados, ensure_ascii=False, indent=2))
 
 
+def configuracoes():
+    """Arquivos de configuração existentes, em ordem de prioridade: (arquivo, rótulo, origem)."""
+    achados = []
+    try:
+        externa = Path.home() / ".claude" / "skill-config" / f"{SKILL}.json"
+        if externa.is_file():
+            achados.append((externa, f"skill-config/{SKILL}.json", "skill-config"))
+    except RuntimeError:
+        pass
+    local = ROOT / "config.local.json"
+    if local.is_file():
+        achados.append((local, "config.local.json", "config.local.json"))
+    return achados
+
+
+def pasta_configurada():
+    """Lê a chave 'demandas' do primeiro arquivo de configuração que a tiver."""
+    sem_chave = None
+    for cfg, rotulo, origem in configuracoes():
+        try:
+            dados = json.loads(cfg.read_text(encoding="utf-8-sig"))
+        except OSError as exc:
+            raise Erro(f"Não foi possível ler {rotulo}: {exc}")
+        except ValueError as exc:
+            raise Erro(f"{rotulo} não é JSON válido: {exc}")
+        if not isinstance(dados, dict) or "demandas" not in dados:
+            sem_chave = rotulo
+            continue
+        valor = dados["demandas"]
+        if not isinstance(valor, str) or not valor.strip():
+            raise Erro(f"{rotulo} precisa da chave 'demandas' com um caminho não vazio.")
+        return Path(valor), origem
+    if sem_chave:
+        raise Erro(f"{sem_chave} precisa da chave 'demandas' com um caminho não vazio.")
+    raise Erro("Pasta de demandas não definida. Informe --demandas ou crie "
+               f"~/.claude/skill-config/{SKILL}.json a partir de config.example.json.")
+
+
 def pasta_demandas(arg):
     if arg is not None:
         if not arg.strip():
             raise Erro("--demandas não pode ser vazio.")
         pasta, origem = Path(arg), "argumento"
     else:
-        cfg = ROOT / "config.local.json"
-        if not cfg.is_file():
-            raise Erro("Pasta de demandas não definida. Informe --demandas ou crie config.local.json "
-                       "na pasta da skill a partir de config.example.json.")
-        try:
-            dados = json.loads(cfg.read_text(encoding="utf-8"))
-        except OSError as exc:
-            raise Erro(f"Não foi possível ler config.local.json: {exc}")
-        except ValueError as exc:
-            raise Erro(f"config.local.json não é JSON válido: {exc}")
-        valor = dados.get("demandas") if isinstance(dados, dict) else None
-        if not isinstance(valor, str) or not valor.strip():
-            raise Erro("config.local.json precisa da chave 'demandas' com um caminho não vazio.")
-        pasta, origem = Path(valor), "config.local.json"
+        pasta, origem = pasta_configurada()
     pasta = pasta.expanduser().resolve()
     if pasta == ROOT or ROOT in pasta.parents:
         raise Erro("A pasta de demandas não pode ficar dentro da pasta da skill.")

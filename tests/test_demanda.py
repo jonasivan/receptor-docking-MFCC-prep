@@ -1,5 +1,6 @@
 """Testes de scripts/demanda.py com caminhos contendo espaços, acentos, # e colchetes."""
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -11,9 +12,11 @@ ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "scripts" / "demanda.py"
 
 
-def rodar(script, *args):
+def rodar(script, *args, casa=None):
+    """Executa o script. Com `casa`, a pasta do usuário passa a ser essa (isola ~/.claude/skill-config)."""
+    env = dict(os.environ, HOME=str(casa), USERPROFILE=str(casa)) if casa else None
     r = subprocess.run([sys.executable, "-X", "utf8", str(script), *args],
-                       capture_output=True, text=True, encoding="utf-8")
+                       capture_output=True, text=True, encoding="utf-8", env=env)
     saida = json.loads(r.stdout) if r.returncode == 0 else json.loads(r.stderr)
     return r.returncode, saida
 
@@ -73,26 +76,72 @@ class Demandas(unittest.TestCase):
         self.assertFalse(alvo.exists())
 
     def copia_isolada(self):
+        """Cópia do script em outra pasta, com uma pasta de usuário vazia (sem skill-config)."""
         skill = self.base / "skill"
         (skill / "scripts").mkdir(parents=True)
         shutil.copy2(SCRIPT, skill / "scripts" / "demanda.py")
+        self.casa = self.base / "casa ção"
+        self.casa.mkdir()
         return skill, skill / "scripts" / "demanda.py"
+
+    def config_externa(self, conteudo, encoding="utf-8"):
+        pasta = self.casa / ".claude" / "skill-config"
+        pasta.mkdir(parents=True, exist_ok=True)
+        (pasta / "receptor-docking-mfcc-prep.json").write_text(conteudo, encoding=encoding)
 
     def test_sem_config(self):
         _, script = self.copia_isolada()
-        codigo, erro = rodar(script, "nova", "--descricao", "X")
+        codigo, erro = rodar(script, "nova", "--descricao", "X", casa=self.casa)
         self.assertEqual(codigo, 2)
         self.assertIn("config.example.json", erro["erro"])
+        self.assertIn("skill-config", erro["erro"])
 
     def test_config_local(self):
         skill, script = self.copia_isolada()
         (skill / "config.local.json").write_text(json.dumps({"demandas": str(self.dem)}), encoding="utf-8")
-        codigo, s = rodar(script, "info")
+        codigo, s = rodar(script, "info", casa=self.casa)
         self.assertEqual(codigo, 0)
         self.assertEqual(s["origem"], "config.local.json")
         self.assertEqual(Path(s["demandas"]), self.dem.resolve())
-        codigo, s = rodar(script, "nova", "--descricao", "Via config", "--ano", "2026")
+        codigo, s = rodar(script, "nova", "--descricao", "Via config", "--ano", "2026", casa=self.casa)
         self.assertEqual((codigo, s["id"]), (0, "2026-001"))
+
+    def test_config_externa(self):
+        """O arquivo de ~/.claude/skill-config vale sem config.local.json e tem prioridade sobre ele."""
+        skill, script = self.copia_isolada()
+        self.config_externa(json.dumps({"demandas": str(self.dem)}), encoding="utf-8-sig")
+        codigo, s = rodar(script, "info", casa=self.casa)
+        self.assertEqual((codigo, s["origem"]), (0, "skill-config"))
+        self.assertEqual(Path(s["demandas"]), self.dem.resolve())
+        outra = self.base / "outra [local]" / "demandas"
+        (skill / "config.local.json").write_text(json.dumps({"demandas": str(outra)}), encoding="utf-8")
+        codigo, s = rodar(script, "nova", "--descricao", "Via skill-config", "--ano", "2026", casa=self.casa)
+        self.assertEqual((codigo, s["id"]), (0, "2026-001"))
+        self.assertEqual(Path(s["pasta"]).parent, self.dem.resolve())
+        self.assertFalse(outra.exists())
+        codigo, s = rodar(script, "info", "--demandas", str(outra), casa=self.casa)
+        self.assertEqual((codigo, s["origem"]), (0, "argumento"))
+
+    def test_config_externa_sem_demandas_usa_local(self):
+        skill, script = self.copia_isolada()
+        self.config_externa(json.dumps({"python": "C:\\env\\Scripts\\python.exe"}))
+        codigo, erro = rodar(script, "info", casa=self.casa)
+        self.assertEqual(codigo, 2)
+        self.assertIn("skill-config", erro["erro"])
+        self.assertIn("'demandas'", erro["erro"])
+        (skill / "config.local.json").write_text(json.dumps({"demandas": str(self.dem)}), encoding="utf-8")
+        codigo, s = rodar(script, "info", casa=self.casa)
+        self.assertEqual((codigo, s["origem"]), (0, "config.local.json"))
+
+    def test_config_externa_invalida(self):
+        skill, script = self.copia_isolada()
+        (skill / "config.local.json").write_text(json.dumps({"demandas": str(self.dem)}), encoding="utf-8")
+        for conteudo, trecho in (("{ruim", "JSON válido"), ('{"demandas": ""}', "'demandas'")):
+            self.config_externa(conteudo)
+            codigo, erro = rodar(script, "info", casa=self.casa)
+            self.assertEqual(codigo, 2, conteudo)
+            self.assertIn(trecho, erro["erro"])
+            self.assertIn("skill-config", erro["erro"])
 
     def test_listar(self):
         self.nova("Um", "--ano", "2026")
@@ -130,7 +179,7 @@ class Demandas(unittest.TestCase):
         cfg = skill / "config.local.json"
         for conteudo, trecho in (("{ruim", "JSON válido"), ('{"demandas": null}', "'demandas'"), ('{"demandas": ""}', "'demandas'")):
             cfg.write_text(conteudo, encoding="utf-8")
-            codigo, erro = rodar(script, "info")
+            codigo, erro = rodar(script, "info", casa=self.casa)
             self.assertEqual(codigo, 2, conteudo)
             self.assertIn(trecho, erro["erro"])
 

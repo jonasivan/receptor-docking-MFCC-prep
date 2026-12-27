@@ -2,8 +2,11 @@
 
 O arquivo `VERSION` é a fonte da versão vigente. A tag Git `vX.Y.Z` e o ZIP de distribuição usam o mesmo número.
 
-## Próxima versão (ainda não lançada)
+## 2.2.2 — 2026-12-27
 
+- `demanda.py`: a pasta de demandas passa a ser lida de `~/.claude/skill-config/receptor-docking-mfcc-prep.json`, fora da pasta da skill, para funcionar também na skill instalada como plugin da conta do Claude. `config.local.json` continua aceito quando esse arquivo não existe ou não tem a chave `demandas`. Os dois arquivos podem ter a marca BOM do Windows.
+- `demanda.py info` informa a origem `skill-config`, `config.local.json` ou `argumento`.
+- Três testes novos da configuração externa; os testes de configuração usam uma pasta de usuário isolada.
 - README reescrito em linguagem simples, para quem não é da área. Os detalhes técnicos passaram para `references/MANUAL.md`.
 - Licença MIT (`LICENSE`), incluída também no pacote de `build_package.py`.
 - Sem mudança no preparo das estruturas.

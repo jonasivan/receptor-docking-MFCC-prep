@@ -6,7 +6,7 @@ Complemento do [README](../README.md) para quem administra a instalação ou exe
 
 O instalador cria um ambiente Python isolado em `%LOCALAPPDATA%\skill-envs\receptor-docking-mfcc-prep`, fora da pasta da skill.
 
-- `--venv <pasta>` usa outro local. Registre o interpretador na chave `python` de `config.local.json` (por exemplo, `"python": "D:\\envs\\rdock\\Scripts\\python.exe"`), para que a skill o encontre.
+- `--venv <pasta>` usa outro local. Registre o interpretador na chave `python` do arquivo de configuração descrito abaixo (por exemplo, `"python": "D:\\envs\\rdock\\Scripts\\python.exe"`), para que a skill o encontre.
 - `--wheels <pasta>` instala sem rede, a partir de arquivos `.whl`. Nesse modo o pip ignora índices e configurações remotas.
 
 Execute o instalador em um PowerShell comum. Comandos executados de dentro do aplicativo Claude para Windows podem gravar `%LOCALAPPDATA%` em uma área visível só para o aplicativo.
@@ -15,7 +15,7 @@ Instalações anteriores à 2.2.0 tinham `.venv` dentro da pasta da skill. Depoi
 
 ### Pasta padrão das demandas
 
-Copie [config.example.json](../config.example.json) para `config.local.json`, na pasta da skill, e ajuste os caminhos. O arquivo fica fora do Git. Veja [as convenções de demandas](DEMANDAS.md).
+Copie [config.example.json](../config.example.json) para `%USERPROFILE%\.claude\skill-config\receptor-docking-mfcc-prep.json` e ajuste os caminhos. Esse arquivo fica fora da pasta da skill e vale também para a skill instalada como plugin da conta do Claude. O `config.local.json`, na pasta da skill e fora do Git, continua aceito quando o outro não existe. Veja [as convenções de demandas](DEMANDAS.md).
 
 ### Instalação por ZIP
 
@@ -25,7 +25,7 @@ Consulte também a [documentação de skills do Claude Code](https://code.claude
 
 ## Executar um caso sem o Claude
 
-Este exemplo exige o `config.local.json` descrito acima; sem ele, acrescente `--demandas <pasta>` ao comando `nova`. Execute cada etapa depois de revisar a anterior. Os IDs de cadeia `A` e `C` são ilustrativos: escolha-os de acordo com a inspeção.
+Este exemplo exige o arquivo de configuração descrito acima; sem ele, acrescente `--demandas <pasta>` ao comando `nova`. Execute cada etapa depois de revisar a anterior. Os IDs de cadeia `A` e `C` são ilustrativos: escolha-os de acordo com a inspeção.
 
 ```powershell
 $py = Join-Path $env:LOCALAPPDATA 'skill-envs\receptor-docking-mfcc-prep\Scripts\python.exe'

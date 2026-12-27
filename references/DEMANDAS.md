@@ -15,11 +15,13 @@ Escolha a pasta nesta ordem:
 
 1. a pasta indicada pelo usuário;
 2. a pasta da demanda aberta na sessão;
-3. a pasta `demandas` definida em `config.local.json`, na pasta da skill.
+3. a pasta `demandas` definida no arquivo de configuração.
 
-Sem nenhuma delas, pergunte ao usuário. O arquivo `config.local.json` é local e fica fora do Git; o modelo é `config.example.json`.
+O arquivo de configuração é `~/.claude/skill-config/receptor-docking-mfcc-prep.json` (no Windows, `%USERPROFILE%\.claude\skill-config\`). Ele fica fora da pasta da skill e por isso vale também quando a skill está instalada como plugin da conta do Claude. Na falta dele, ou se ele não tiver a chave `demandas`, vale `config.local.json`, na pasta da skill, que fica fora do Git. O modelo dos dois é `config.example.json`. `demanda.py info` mostra a pasta em uso e de onde ela veio.
 
-Comandos, que funcionam de qualquer pasta (troque `$py` se o ambiente estiver em outro local, como indicado na chave `python` de `config.local.json`):
+Sem nenhuma das três, pergunte ao usuário.
+
+Comandos, que funcionam de qualquer pasta (troque `$py` se o ambiente estiver em outro local, como indicado na chave `python` do arquivo de configuração, e `$skill` se a skill estiver em outra pasta):
 
 ```powershell
 $py = Join-Path $env:LOCALAPPDATA 'skill-envs\receptor-docking-mfcc-prep\Scripts\python.exe'
